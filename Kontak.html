@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cemilan Nagih | Jajanan Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #fb8c00;
+            --secondary: #2d3436;
+            --accent: #ff7675;
+            --light: #f9f9f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--secondary);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1592119747782-d8c12c2ea267?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+        }
+
+        .cta-button {
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #e67e22;
+            transform: scale(1.05);
+        }
+
+        /* Tentang Kami */
+        #tentang {
+            padding: 80px 10%;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            background: white;
+        }
+
+        .about-img {
+            flex: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .about-img img {
+            width: 100%;
+            display: block;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        /* Menu / Produk */
+        #menu {
+            padding: 80px 10%;
+            text-align: center;
+        }
+
+        .section-title {
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .item-card {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .item-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .item-card img {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        /* Kontak */
+        #kontak {
+            padding: 80px 10%;
+            background: #fff;
+        }
+
+        .contact-container {
+            display: flex;
+            gap: 50px;
+            background: var(--light);
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-form {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-form input, .contact-form textarea {
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .contact-form button {
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        footer {
+            background: var(--secondary);
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            #tentang, .contact-container {
+                flex-direction: column;
+            }
+            .hero h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+      div class="logo">Cemilan Nagih</div>
+        <nav>
+            <ul>
+                <li><a href="indeks.html">Beranda</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="tentang.html">Tentang</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Kelezatan di Setiap Gigitan</h1>
+        <p>Teman setia saat santai, kerja, atau kumpul bareng teman.</p>
+        <a href="#menu" class="cta-button">Lihat Koleksi</a>
+    </section>
+
+    <section id="tentang">
+        <div class="about-img">
+            <img src="https://images.unsplash.com/photo-1534422298391-e4f8c170db0a?auto=format&fit=crop&w=800&q=80" alt="Tentang Kami">
+        </div>
+        <div class="about-text">
+            <h2>Siapa Kami?</h2>
+            <p><strong>Cemilan Nagih</strong> lahir dari kecintaan kami terhadap cita rasa lokal Indonesia yang otentik. Kami percaya bahwa cemilan bukan sekadar makanan ringan, tapi pemberi kebahagiaan kecil di tengah kesibukan.</p>
+            <p>Dibuat dengan bahan premium tanpa pengawet, setiap produk kami dijamin membuat Anda sulit untuk berhenti mengunyah!</p>
+        </div>
+    </section>
+
+    <section id="menu">
+        <h2 class="section-title">Menu Favorit</h2>
+        <div class="grid">
+            <div class="item-card">
+                <img src="https://images.unsplash.com/photo-1613919113184-2bd5c62ec263?auto=format&fit=crop&w=400&q=80" alt="Basreng">
+                <h3>Basreng Sultan</h3>
+                <p>Gurih, renyah, pedas daun jeruk.</p>
+            </div>
+            <div class="item-card">
+                <img src="https://images.unsplash.com/photo-1599490659213-e2b9527bb087?auto=format&fit=crop&w=400&q=80" alt="Makaroni">
+                <h3>Makaroni Huh-Hah</h3>
+                <p>Level pedas yang menantang adrenalin.</p>
+            </div>
+            <div class="item-card">
+                <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=400&q=80" alt="Cookies">
+                <h3>Cookies Cokelat Melt</h3>
+                <p>Manisnya pas, cokelatnya melimpah.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak">
+        <h2 class="section-title" style="text-align: center;">Hubungi Kami</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Mari Ngobrol!</h3>
+                <p>Punya pertanyaan atau ingin jadi reseller? Tim kami siap membantu Anda.</p>
+                <br>
+                <p>📍 Jl. Jajanan Enak No. 123, Jakarta</p>
+                <p>📞 +62 812-3456-7890</p>
+                <p>📧 halo@cemilannagih.com</p>
+            </div>
+            <form class
+p

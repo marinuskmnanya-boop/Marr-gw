@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Ternagih | Cemilan Nagih</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #ff4757;
+            --secondary: #2f3542;
+            --accent: #ffa502;
+            --bg: #f1f2f6;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--secondary);
+        }
+
+        /* --- Navbar --- */
+        nav {
+            background: var(--white);
+            padding: 15px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* --- Header Menu --- */
+        .menu-header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1599490659213-e2b9527bb087?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .menu-header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* --- Filter --- */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 40px 10% 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            border: none;
+            background: var(--white);
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* --- Menu Grid --- */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 20px 10% 80px;
+        }
+
+        .menu-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .menu-info {
+            padding: 20px;
+        }
+
+        .menu-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .menu-info p {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 15px;
+            height: 40px;
+            overflow: hidden;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .add-btn {
+            width: 40px;
+            height: 40px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background: var(--primary);
+            transform: rotate(90deg);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--secondary);
+            color: white;
+            text-align: center;
+            padding: 40px 10%;
+        }
+
+        .wa-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+            text-decoration: none;
+            z-index: 1000;
+        }
+
+        @media (max-width: 768px) {
+            .menu-header h1 { font-size: 2rem; }
+            .menu-grid { padding: 20px 5% 80px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Cemilan Nagih</div>
+        <nav>
+            <ul>
+                <li><a href="indeks.html">Beranda</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="tentang.html">Tentang</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+   
+    <header class="menu-header">
+        <h1>Katalog Cemilan</h1>
+        <p>Pilih kebahagiaanmu hari ini</p>
+    </header>
+
+    <div class="filter-container">
+        <button class="filter-btn active">Semua</button>
+        <button class="filter-btn">Pedas</button>
+        <button class="filter-btn">Gurih</button>
+        <button class="filter-btn">Manis</button>
+    </div>
+
+    <section class="menu-grid">
+        <div class="menu-card">
+            <span class="badge">Best Seller</span>
+            <img src="https://images.unsplash.com/photo-1621939514649-280e2ee25f60?auto=format&fit=crop&w=500" alt="Basreng" class="menu-img">
+            <div class="menu-info">
+                <h3>Basreng Daun Jeruk</h3>
+                <p>Bakso goreng super renyah dengan aroma jeruk nipis segar.</p>
+                <div class="price-row">
+                    <span class="price">Rp 15.000</span>
+                    <button class="add-btn"><i class="fas fa-plus"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1613919113184-2bd5c62ec263?auto=format&fit=crop&w=500" alt="Makaroni" class="menu-img">
+            <div class="menu-info">
+                <h3>Makaroni Huh-Hah</h3>
+                <p>Makaroni bantet dengan bumbu cabai asli level 10.</p>
+                <div class="price-row">
+                    <span class="price">Rp 12.000</span>
+                    <button class="add-btn"><i class="fas fa-plus"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <span class="badge">New</span>
+            <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=500" alt="Cookies" class="menu-img">
+            <div class="menu-info">
+                <h3>Soft Cookies Choco</h3>
+                <p>Kue lembut dengan cokelat lumer premium di dalamnya.</p>
+                <div class="price-row">
+                    <span class="price">Rp 18.000</span>
+                    <button class="add-btn"><i class="fas fa-plus"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1599490659213-e2b9527bb087?auto=format&fit=crop&w=500" alt="Kripik Kaca" class="menu-img">
+            <div class="menu-info">
+                <h3>Keripik Kaca Original</h3>
+                <p>Tipis, bening, dan gurihnya bikin nggak bisa berhenti.</p>
+                <div class="price-row">
+                    <span class="price">Rp 20.000</span>
+                    <button class="add-btn"><i class="fas fa-plus"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Cemilan Nagih. Dibuat dengan cinta untuk lidah Indonesia.</p>
+    </footer>
+
+    <a href="https://wa.me/628123456789" class="wa-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>
